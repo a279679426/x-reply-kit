@@ -1,36 +1,44 @@
-# x-reply-kit
+# X Reply Kit
 
-English · [简体中文](README.md)
+[简体中文](README.md) · **English**
 
-**Rank supplied X posts and prepare a local reply queue for human review.**
+Turn observations of X posts into a local review queue. Inspect why a post was excluded before deciding which conversations deserve a reply.
 
-Start with two synthetic posts and inspect the accepted and excluded records before considering any browser integration.
+## Try it offline
 
-## What you can do
+Run these commands together in a fresh checkout with Python 3.11+. They write `sample.json` and `queue.json` locally and require no X account.
 
-- Inputs contain a timestamp, views, and replies
-- Outputs are a reviewable local queue
-- Exclusions are visible before a reviewer drafts a reply
-
-## Quick start
-
-Run the example in a disposable checkout. Open \`queue.json\` to find one accepted and one excluded synthetic post. The example only touches local files.
-
-~~~sh
+```sh
 python example.py
 python scripts/rank_candidates.py --input sample.json --output queue.json
-~~~
+```
 
-## Project entry point
+## Two posts, two outcomes
 
-[example.py](example.py)
+| Post | Views | Replies | Queue |
+| --- | --- | --- | --- |
+| 1 | 1,400 | 2 | `candidates` |
+| 2 | 50 | 2 | `excluded` |
 
-## Verification
+The age window is under three hours for AI and under one hour for social. The minimum engagement check requires 500 views or five replies.
 
-The offline sample produces one candidate and one exclusion. The Python suite has 34 passing tests. The Node suite has 23 passing tests under a Windows-platform simulation.
+In `queue.json` the second post carries the reason `neither_views_500_nor_replies_5`. Generate fresh timestamps before repeating the run.
 
-For the browser integration and license terms, see the [project notes](README.md), [project license](LICENSE), and [upstream license](UPSTREAM-LICENSE.txt).
+## Check the ranking rules
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests
+```
+
+## Usage notes
+
+Pass `--handled` a JSON file with a `post_ids` array to skip posts already reviewed. The offline path only ranks candidates. Review drafts manually. Browser integration has not been tested on a live account.
 
 ## Feedback and collaboration
 
-Open an issue with your workflow, a redacted example, or a reproducible problem.
+Open an issue with your use case, redacted input and expected result. For a ranking discrepancy, include the observation time and the expected decision.
+
+## Files and resources
+
+[example.py](example.py) · [scripts/rank_candidates.py](scripts/rank_candidates.py) · [SKILL.md](SKILL.md) · [License](LICENSE) · [Third-party license](UPSTREAM-LICENSE.txt)
