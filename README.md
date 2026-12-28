@@ -1,8 +1,12 @@
 # X Reply Kit · 评论候选筛选
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · [试一试筛选规则](https://a279679426.github.io/x-reply-kit.html#demo) · [图文教程](https://a279679426.github.io/guide-x-reply-kit.html)
+
+## 不登录 X，怎么用 Python 挑出值得回复的推文？
 
 把一批 X 帖子的观察数据整理成可人工审核的回复队列。每条排除记录都有原因，方便核对筛选规则。
+
+34 项测试通过。两条模拟帖入选一条，另一条只有 50 次浏览和 2 条回复。把 2 改成 5 后两条都入选，自动发送保持关闭。
 
 ## 离线试跑
 

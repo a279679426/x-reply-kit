@@ -1,8 +1,12 @@
 # X Reply Kit
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [Try the filter](https://a279679426.github.io/en/x-reply-kit.html#demo) · [Read the guide](https://a279679426.github.io/en/guide-x-reply-kit.html)
+
+## How do I filter X (Twitter) posts offline and see why a post was skipped?
 
 Turn observations of X posts into a local review queue. Inspect why a post was excluded before deciding which conversations deserve a reply.
+
+34 tests passed. One of two mock posts qualified. Raising replies from 2 to 5 on the 50-view post admitted both. Auto-send stayed off.
 
 ## Try it offline
 
